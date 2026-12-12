@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal sizes and one-row matrices are included. Zero-size matrices fall outside the stated positive domain.",
+      "clause": "positive-dimensions",
+      "conclusion": "The entire threshold equivalence applies to each allowed pair, including the question of finiteness.",
+      "definitions": "The product of the two dimensions is the number of entries in the rectangular matrix.",
+      "dependencies": "Onn explains the restriction to this orientation by transposition on printed page one.",
+      "hypotheses": "The row count is positive and at most the column count, which forces the column count to be positive too.",
+      "nonvacuity": "The pair with one row and one column satisfies both guards, and every positive permitted pair enters the equivalence.",
+      "quantifiers": "Both dimension variables are individually universally quantified over the natural numbers.",
+      "scope_and_credit": "This is the dimension scope of Onn’s Question One dot Four, first item, on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated entries cause no ambiguity in the matrix specified by a given rank array because tied entries have equal values.",
+      "clause": "rank-arrays-and-rearrangement",
+      "conclusion": "Reading the sorted tuple at the assigned rank realizes the rearrangement at each cell. Every sorted tuple is realizable by placing its entries along any bijection.",
+      "definitions": "The equivalence from cell pairs to the finite rank type places every rank exactly once. The Lean ranks start at zero and the manuscript ranks start at one.",
+      "dependencies": "The rank-array convention immediately after Definition One dot One and the monotonicity guard on the final real tuple supply the interpretation.",
+      "hypotheses": "The matching real input in the final clause is monotone, which permits repeated real values at distinct ranks.",
+      "nonvacuity": "The finite product has the same cardinality as the rank type, so rank arrays exist at every allowed size.",
+      "quantifiers": "Each rank array is a bijection on all cell positions, and every cell uses its assigned rank to select the corresponding sorted entry.",
+      "scope_and_credit": "Onn supplies the rank convention and rearrangement definition on printed page one. The target uses zero-based indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When one dimension is one, there are no ordered pairs in that direction. Equality of the two sums is allowed whenever a rectangle exists.",
+      "clause": "supmodularity-and-permutability",
+      "conclusion": "The weak inequality agrees with the paper after exchanging the sides and reversing the inequality sign. A matrix is permutable when some rank array satisfies the predicate.",
+      "definitions": "The sum of the off-diagonal entries is at most the sum of the main-diagonal entries in the selected rectangle.",
+      "dependencies": "The real instance is the paper’s test. The natural-valued instance on grid samples agrees with it because the natural-to-real embedding preserves addition and order.",
+      "hypotheses": "Both strict index comparisons appear as premises, and the finite row and column types supply the index bounds.",
+      "nonvacuity": "Two rows and two columns already give a rectangle with an actual inequality. Every constant tuple satisfies that inequality by equality.",
+      "quantifiers": "For each fixed tuple and rank array the predicate ranges over all strictly ordered pairs of rows and columns.",
+      "scope_and_credit": "The opening of Section One and Definition One dot One on printed page one supply these definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate bound is inclusive, and equal consecutive coordinates are retained by monotonicity.",
+      "clause": "bounded-integer-grid",
+      "conclusion": "The proof must relate the finite test to the real test, so the equivalence has to establish that the specified grid suffices for the cover.",
+      "definitions": "The Lean bound is two to the power of the number of cells times its factorial. The coordinate type ends at that bound and the monotonicity filter defines the grid.",
+      "dependencies": "The intended real-to-grid step must preserve every rank array’s comparison outcomes, including ties. The target asks for the equivalence that requires this justification.",
+      "hypotheses": "This restriction is used in the proposed arithmetic expression. The real input in the cover criterion still ranges over all monotone real tuples.",
+      "nonvacuity": "The all-zero tuple lies in the grid for every permitted size and makes the grid nonempty.",
+      "quantifiers": "The grid includes every monotone tuple of the prescribed length whose integer coordinates lie between zero and the bound, inclusive.",
+      "scope_and_credit": "The finite grid is part of the submitted proposed answer to Onn’s first item. The paper defines the cover on all real matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty subset, the test is vacuous for each rank array and the avoidance count is the full number of arrays.",
+      "clause": "avoiding-rank-arrays",
+      "conclusion": "The universal quantifier is inside the filter on rank arrays and its negation is on the supmodularity predicate for each sample.",
+      "definitions": "The cardinality of the filtered universe of rank arrays is the avoidance count for the given subset.",
+      "dependencies": "This count uses the same rectangle predicate on integer grid entries and supplies the upper argument of the binomial coefficient.",
+      "hypotheses": "The summation supplies a subset of the finite grid. Each finite coordinate is evaluated by its underlying natural number.",
+      "nonvacuity": "A subset containing the zero tuple makes the avoidance count zero because every rank array passes on that sample.",
+      "quantifiers": "For each subset of grid samples, the predicate filters rank arrays that fail the rectangle test for every sample in that subset.",
+      "scope_and_credit": "The avoidance count is defined by the submitted formula. Onn’s original question concerns covering real matrices by rank arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes with positive sign, and at size zero the only candidate family is empty.",
+      "clause": "inclusion-exclusion-count",
+      "conclusion": "The expression is the inclusion-exclusion count of families that leave no grid sample uncovered. The Lean sum preserves the sign and binomial arguments.",
+      "definitions": "Each summand multiplies the binomial coefficient by the sign determined by the size of the sample subset, with all summation arithmetic in the integers.",
+      "dependencies": "The grid powerset, the avoidance count, natural binomial coefficients and the cast into integers are the definitions used in the summation.",
+      "hypotheses": "A term counts families of the indicated size drawn from the arrays that fail on every sample in the subset. Choosing above the available cardinality gives zero.",
+      "nonvacuity": "The grid contains the zero tuple, so an empty family cannot cover it. The sum itself still includes the binomial convention for zero choices.",
+      "quantifiers": "The index of the count is a natural number. The sum ranges over all subsets of the finite grid, including the empty subset.",
+      "scope_and_credit": "The signed count is part of this submission’s candidate answer to the original minimum-cover question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If only the full family covers, all the smaller counts are zero and the finite result equals the full family size. The infinity branch excludes each finite threshold.",
+      "clause": "finite-value-and-infinity",
+      "conclusion": "With a finite grid cover, enlarging a covering family preserves coverage. The sizes with zero count below the total form the initial segment whose cardinality is the minimum.",
+      "definitions": "The total number of arrays is the factorial of the number of cells. The finite branch counts zero counts over the range strictly below that total.",
+      "dependencies": "The argument uses the interpretation of the signed count as an exact cover count and the equality between the number of rank arrays and the factorial.",
+      "hypotheses": "The infinity branch occurs exactly when the count at the full family size is zero. The other branch casts a natural cardinality into the extended naturals.",
+      "nonvacuity": "Allowed dimensions admit at least one rank array and the sample grid admits the zero tuple, so an attainable minimum is positive.",
+      "quantifiers": "For each allowed dimension pair, test the count at the total number of rank arrays and inspect every smaller nonnegative size.",
+      "scope_and_credit": "The minimum and infinity convention are Onn’s on printed page three. The piecewise arithmetic expression is the submitted proposed answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At threshold zero the constant zero input cannot have a witnessing member of an empty family. Infinity satisfies none of the finite inequalities.",
+      "clause": "real-cover-threshold",
+      "conclusion": "The two directions say that every finite upper bound on the arithmetic value is exactly a feasible cover bound. These comparisons determine the exact extended natural value.",
+      "definitions": "The family is a finite set. Forgetting duplicates in an indexed family preserves coverage. Real inputs are represented by monotone tuples of sorted entries.",
+      "dependencies": "The definition before Question One dot Four allows an indexed family and the target uses a finite set. Sorting and reconstruction identify the real input quantifiers.",
+      "hypotheses": "The family cardinality is bounded above by the threshold. The tuple need only be nondecreasing, with arbitrary real coordinates and repetitions allowed.",
+      "nonvacuity": "The zero tuple is a real input at every allowed size, and the one-row case has a singleton cover.",
+      "quantifiers": "For every natural threshold there exists one family of rank arrays, before quantification over all real inputs, and an array in it may depend on the input.",
+      "scope_and_credit": "This answers Onn’s first item if proved. The other items ask for the smallest dimension sum and the decision complexity for an individual integer matrix.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bdda3c5efc048e16f9e68f392a78a76b5a29f54278431014ccd278499a4606eb",
+  "repository": "lean4human/L4H-20261212-001639-BCDC-OnnSupmodularRankPermutationCover",
+  "reviewer_operation": "site-review-5xRG0e-9tq15Ak4wavQykatp9dUtdcdb2C0n7Sew3rw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This audit covers the complete first item of Question One dot Four and the preceding minimum-cover definition on printed page three. The opening of Section One and Definition One dot One account for the rectangle inequality, rearrangements, and the use of sorted entries with ties. The Lean threshold statement quantifies every allowed dimension pair and every finite upper bound, with a fixed family before the real-input quantifier. It therefore specifies the exact extended-natural answer, including infinity. The proposed arithmetic expression is a single candidate answer and needs a proof of its bounded-grid and counting steps. The paper’s Theorems One dot Two and One dot Three give the singleton cases and the three-by-four value two. The other numbered items and the referee’s question are independent questions at separate source locations.",
+  "source_digest": "d637a84e3dfacfc0d816880417bc2f9d2fa616e81ba71588579575a11e1c3525",
+  "target_id": "proposition"
+}

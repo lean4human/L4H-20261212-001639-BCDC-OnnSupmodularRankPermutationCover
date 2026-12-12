@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine $p(m,n)$ for every pair of positive integers $m\\le n$, including the pairs for which it is finite.",
+      "id": "positive-dimensions",
+      "lean_fragment": "  exact ∀ m n : ℕ, 0 < m → m ≤ n →\n    let d := m * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal R_{m,n}$ be the set of $m\\times n$ rank arrays $\\sigma$, each containing the labels $1,\\ldots,mn$ exactly once. For any real matrix $A$ of this size, write $x_1\\le\\cdots\\le x_{mn}$ for its entries in nondecreasing order, with repetitions allowed. Define $(A^\\sigma)_{i,j}=x_{\\sigma_{i,j}}$.",
+      "id": "rank-arrays-and-rearrangement",
+      "lean_fragment": "    let d := m * n\n    let RankArray := (Fin m × Fin n) ≃ Fin d\n    let isSupmodular {α : Type} [Add α] [LE α]\n        (x : Fin d → α) (σ : RankArray) : Prop :=\n      ∀ (i r : Fin m) (j s : Fin n), i < r → j < s →\n        x (σ (i, s)) + x (σ (r, j)) ≤ x (σ (i, j)) + x (σ (r, s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m,n$ be positive integers with $m\\le n$. A real $m\\times n$ matrix $A$ is supmodular if\n$$\nA_{i,j}+A_{r,s}\\ge A_{i,s}+A_{r,j}\n\\quad\\text{for every }1\\le i<r\\le m\\text{ and }1\\le j<s\\le n.\n$$\nA matrix is permutable if a rearrangement of its entries is supmodular.",
+      "id": "supmodularity-and-permutability",
+      "lean_fragment": "    let isSupmodular {α : Type} [Add α] [LE α]\n        (x : Fin d → α) (σ : RankArray) : Prop :=\n      ∀ (i r : Fin m) (j s : Fin n), i < r → j < s →\n        x (σ (i, s)) + x (σ (r, j)) ≤ x (σ (i, j)) + x (σ (r, s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $d=mn$, $N=d!$, and $B=2^d d!$. Let $X$ be the set of nondecreasing integer tuples $(x_1,\\ldots,x_d)$ with $0\\le x_1\\le\\cdots\\le x_d\\le B$.",
+      "id": "bounded-integer-grid",
+      "lean_fragment": "    let bound := 2 ^ d * Nat.factorial d\n    let grid : Finset (Fin d → Fin (bound + 1)) :=\n      Finset.univ.filter (fun x => Monotone x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $T\\subseteq X$, let $a(T)$ count the rank arrays $\\sigma\\in\\mathcal R_{m,n}$ for which the matrix $(x_{\\sigma_{i,j}})_{i,j}$ fails to be supmodular for every $x\\in T$.",
+      "id": "avoiding-rank-arrays",
+      "lean_fragment": "    let countAvoiding (samples : Finset (Fin d → Fin (bound + 1))) : ℕ :=\n      (Finset.univ.filter fun σ : RankArray =>\n        ∀ x ∈ samples, ¬ isSupmodular (fun t => (x t).val) σ).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the convention $\\binom{a}{k}=0$ for $k>a$.\n\n$$\nC_k=\\sum_{T\\subseteq X}(-1)^{|T|}\\binom{a(T)}{k},",
+      "id": "inclusion-exclusion-count",
+      "lean_fragment": "    let coverCount (k : ℕ) : ℤ :=\n      Finset.sum grid.powerset fun samples =>\n        (-1 : ℤ) ^ samples.card * (↑(Nat.choose (countAvoiding samples) k) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(m,n)=\n\\begin{cases}\n\\infty, & C_N=0,\\\\\n\\left|\\{k\\in\\{0,\\ldots,N-1\\}:C_k=0\\}\\right|, & C_N\\ne 0.\n\\end{cases}\n$$",
+      "id": "finite-value-and-infinity",
+      "lean_fragment": "    let rankCount := Nat.factorial d\n    let finiteValue := ((Finset.range rankCount).filter (fun k => coverCount k = 0)).card\n    let value : WithTop ℕ :=\n      if coverCount rankCount = 0 then ⊤ else (↑finiteValue : WithTop ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the Lean target, the displayed value is at most a nonnegative integer $k$ exactly when some family of at most $k$ rank arrays covers all real matrices of the given size.",
+      "id": "real-cover-threshold",
+      "lean_fragment": "    ∀ k : ℕ, value ≤ (k : WithTop ℕ) ↔\n      ∃ S : Finset RankArray, S.card ≤ k ∧\n        ∀ x : Fin d → ℝ, Monotone x → ∃ σ ∈ S, isSupmodular x σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bad0afa169bda54fac291fbd9fef71fbdc75b903",
+  "reading": {
+    "en": {
+      "contribution": "The target states a proposed exact arithmetic expression using a bounded grid of sorted integer samples and inclusion-exclusion. It asks for a proof that every finite upper bound on the expression is equivalent to the existence of a fixed family of rank layouts of at most that size which covers all real inputs.",
+      "credit": "Shmuel Onn posed the cover question in the first item of Question One dot Four. His Theorems One dot Two and One dot Three identify the sizes with a single universal layout and establish the value two for three rows and four columns. The arithmetic expression is proposed in this submission.",
+      "motivation": "The minimum cover size measures how many fixed rank layouts suffice to make every real matrix of a given positive size supmodular by rearranging its entries. Its finiteness tells whether all real matrices of that size are permutable.",
+      "statement": "Determine $p(m,n)$ for every pair of positive integers $m\\le n$, including the pairs for which it is finite.\n\nProve the following finite arithmetic formula for the exact value. Put $d=mn$, $N=d!$, and $B=2^d d!$. Let $X$ be the set of nondecreasing integer tuples $(x_1,\\ldots,x_d)$ with $0\\le x_1\\le\\cdots\\le x_d\\le B$. For $T\\subseteq X$, let $a(T)$ count the rank arrays $\\sigma\\in\\mathcal R_{m,n}$ for which the matrix $(x_{\\sigma_{i,j}})_{i,j}$ fails to be supmodular for every $x\\in T$. Use the convention $\\binom{a}{k}=0$ for $k>a$.\n\n$$\nC_k=\\sum_{T\\subseteq X}(-1)^{|T|}\\binom{a(T)}{k},\n\\qquad\np(m,n)=\n\\begin{cases}\n\\infty, & C_N=0,\\\\\n\\left|\\{k\\in\\{0,\\ldots,N-1\\}:C_k=0\\}\\right|, & C_N\\ne 0.\n\\end{cases}\n$$\n\nIn the Lean target, the displayed value is at most a nonnegative integer $k$ exactly when some family of at most $k$ rank arrays covers all real matrices of the given size.",
+      "title": "Minimum rank-permutation cover for supmodular matrices"
+    },
+    "zh": {
+      "contribution": "本次目标提出一个用有界非降整数网格和容斥原理计算精确值的算术式。它要求证明，对每个有限上界，算术式的值至多为该上界，当且仅当存在一个大小至多为该上界的固定秩布局族，能够覆盖全部实输入。",
+      "credit": "Shmuel Onn 在问题一点四第一项提出最小覆盖数问题。他的定理一点二和定理一点三给出存在单个通用秩布局的尺寸，并确定三行四列的覆盖数为二。算术式由本次题面提出。",
+      "motivation": "最小覆盖数衡量给定正尺寸下，需要多少个预先固定的秩布局，才能让每个实矩阵经由其中某个布局重排为超模矩阵。覆盖数是否有限决定该尺寸的实矩阵是否全部可重排。",
+      "statement": "对每一对满足 $m\\le n$ 的正整数，求 $p(m,n)$ 的精确值，并判定哪些尺寸使它有限。\n\n证明以下给出精确值的有限算术公式。令 $d=mn$、$N=d!$、$B=2^d d!$。记 $X$ 为满足 $0\\le x_1\\le\\cdots\\le x_d\\le B$ 的非降整数元组 $(x_1,\\ldots,x_d)$ 的集合。对 $T\\subseteq X$，若对每个 $x\\in T$，秩阵列 $\\sigma\\in\\mathcal R_{m,n}$ 所产生的矩阵 $(x_{\\sigma_{i,j}})_{i,j}$ 都不超模，就将该秩阵列计入 $a(T)$。约定 $k>a$ 时 $\\binom{a}{k}=0$。\n\n$$\nC_k=\\sum_{T\\subseteq X}(-1)^{|T|}\\binom{a(T)}{k},\n\\qquad\np(m,n)=\n\\begin{cases}\n\\infty, & C_N=0,\\\\\n\\left|\\{k\\in\\{0,\\ldots,N-1\\}:C_k=0\\}\\right|, & C_N\\ne 0.\n\\end{cases}\n$$\n\nLean 目标要求证明，对任意非负整数 $k$，上述公式所给出的值至多为 $k$，当且仅当存在一个至多含 $k$ 个秩阵列的排列族，覆盖该尺寸的所有实矩阵。",
+      "title": "超模矩阵的最小秩排列覆盖数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001639-BCDC-OnnSupmodularRankPermutationCover",
+  "review_scope": {
+    "boundary_cases": "Equal dimensions, a single row, repeated or zero entries, the zero threshold, the empty sample subset and an infinite answer are all accounted for by the definitions.",
+    "correspondence": {
+      "conclusion": "Every natural threshold bounds the proposed extended value exactly when a fixed family of at most that size covers every sorted real input.",
+      "correspondence": "Sorting and reconstructing matrices preserves the input range. Removing repeated rank arrays from a fixed family preserves coverage. The threshold comparison determines the exact value and its finiteness.",
+      "definitions": "A rank array places each rank once. A real input supplies its sorted entries, and supmodularity compares the two opposite pairs in every ordered rectangle.",
+      "hypotheses": "The first dimension is positive and at most the second. Real inputs may have arbitrary signs and tied entries. Each allowed family is fixed before the real input.",
+      "reviewer": "site-review-5xRG0e-9tq15Ak4wavQykatp9dUtdcdb2C0n7Sew3rw",
+      "scope": "The target covers the first item of Question One dot Four. The integer bound and inclusion-exclusion identity are the submission’s candidate answer. The other two numbered items and the referee’s question have separate scopes.",
+      "source_statement": "Printed page three of Onn’s paper defines the minimum cover size and asks for its exact extended value for every positive size in the stated orientation."
+    },
+    "dependencies": "The Lean target imports Mathlib. Soundness of the proposed answer requires equivalence of coverage on the finite grid and on all sorted real inputs, the inclusion-exclusion identity, and extracting the minimum from the exact-size counts.",
+    "domains": "Positive natural dimensions, arbitrary real matrix entries, bijective finite rank arrays, nonnegative finite thresholds, and an extended-natural answer. The proposed expression uses a monotone bounded integer grid and signed integer counts.",
+    "nonvacuity": "The zero tuple is an input at each allowed size, making coverage by the empty family impossible. The paper exhibits cases with minimum one and a case with minimum two.",
+    "preparer": "site-publication-bad0afa169bda54fac291fbd9fef71fbdc75b903",
+    "reviewer": "site-review-5xRG0e-9tq15Ak4wavQykatp9dUtdcdb2C0n7Sew3rw",
+    "source_sha256": "d637a84e3dfacfc0d816880417bc2f9d2fa616e81ba71588579575a11e1c3525",
+    "target_digest": "f17c4946804f3ad7b7ebf83879668d8479c0712829cded7377e542935232841b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shmuel Onn"
+    ],
+    "locator": "Section One, printed page three, the first item of Question One dot Four and the preceding paragraph defining the minimum cover size.",
+    "path": "README.md",
+    "prior_credit": "Shmuel Onn poses this question. His Theorems One dot Two and One dot Three establish exactly when the minimum cover has size one and give cover size two for three rows and four columns. The finite arithmetic formula is the formulation used for this submission.",
+    "revision": "bad0afa169bda54fac291fbd9fef71fbdc75b903",
+    "sha256": "d637a84e3dfacfc0d816880417bc2f9d2fa616e81ba71588579575a11e1c3525"
+  },
+  "source_digest": "d637a84e3dfacfc0d816880417bc2f9d2fa616e81ba71588579575a11e1c3525",
+  "sources": {
+    "README.md": {
+      "sha256": "d637a84e3dfacfc0d816880417bc2f9d2fa616e81ba71588579575a11e1c3525"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ m n : ℕ, 0 < m → m ≤ n →\n    let d := m * n\n    let RankArray := (Fin m × Fin n) ≃ Fin d\n    let isSupmodular {α : Type} [Add α] [LE α]\n        (x : Fin d → α) (σ : RankArray) : Prop :=\n      ∀ (i r : Fin m) (j s : Fin n), i < r → j < s →\n        x (σ (i, s)) + x (σ (r, j)) ≤ x (σ (i, j)) + x (σ (r, s))\n    let bound := 2 ^ d * Nat.factorial d\n    let grid : Finset (Fin d → Fin (bound + 1)) :=\n      Finset.univ.filter (fun x => Monotone x)\n    let countAvoiding (samples : Finset (Fin d → Fin (bound + 1))) : ℕ :=\n      (Finset.univ.filter fun σ : RankArray =>\n        ∀ x ∈ samples, ¬ isSupmodular (fun t => (x t).val) σ).card\n    let coverCount (k : ℕ) : ℤ :=\n      Finset.sum grid.powerset fun samples =>\n        (-1 : ℤ) ^ samples.card * (↑(Nat.choose (countAvoiding samples) k) : ℤ)\n    let rankCount := Nat.factorial d\n    let finiteValue := ((Finset.range rankCount).filter (fun k => coverCount k = 0)).card\n    let value : WithTop ℕ :=\n      if coverCount rankCount = 0 then ⊤ else (↑finiteValue : WithTop ℕ)\n    ∀ k : ℕ, value ≤ (k : WithTop ℕ) ↔\n      ∃ S : Finset RankArray, S.card ≤ k ∧\n        ∀ x : Fin d → ℝ, Monotone x → ∃ σ ∈ S, isSupmodular x σ\n",
+    "state": "preparing",
+    "target_digest": "f17c4946804f3ad7b7ebf83879668d8479c0712829cded7377e542935232841b"
+  },
+  "target_id": "proposition"
+}
