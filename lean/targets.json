@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001639-BCDC-OnnSupmodularRankPermutationCover",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine $p(m,n)$ for every pair of positive integers $m\\le n$, including the pairs for which it is finite.\n\nProve the following finite arithmetic formula for the exact value. Put $d=mn$, $N=d!$, and $B=2^d d!$. Let $X$ be the set of nondecreasing integer tuples $(x_1,\\ldots,x_d)$ with $0\\le x_1\\le\\cdots\\le x_d\\le B$. For $T\\subseteq X$, let $a(T)$ count the rank arrays $\\sigma\\in\\mathcal R_{m,n}$ for which the matrix $(x_{\\sigma_{i,j}})_{i,j}$ fails to be supmodular for every $x\\in T$. Use the convention $\\binom{a}{k}=0$ for $k>a$.\n\n$$\nC_k=\\sum_{T\\subseteq X}(-1)^{|T|}\\binom{a(T)}{k},\n\\qquad\np(m,n)=\n\\begin{cases}\n\\infty, & C_N=0,\\\\\n\\left|\\{k\\in\\{0,\\ldots,N-1\\}:C_k=0\\}\\right|, & C_N\\ne 0.\n\\end{cases}\n$$\n\nIn the Lean target, the displayed value is at most a nonnegative integer $k$ exactly when some family of at most $k$ rank arrays covers all real matrices of the given size.",
+          "title": "Minimum rank-permutation cover for supmodular matrices",
+          "value": "The cover size measures how many fixed rank layouts suffice for every real input of a given size. Its finiteness determines the sizes for which every input can be rearranged into a supmodular matrix."
+        },
+        "zh": {
+          "statement": "对每一对满足 $m\\le n$ 的正整数，求 $p(m,n)$ 的精确值，并判定哪些尺寸使它有限。\n\n证明以下给出精确值的有限算术公式。令 $d=mn$、$N=d!$、$B=2^d d!$。记 $X$ 为满足 $0\\le x_1\\le\\cdots\\le x_d\\le B$ 的非降整数元组 $(x_1,\\ldots,x_d)$ 的集合。对 $T\\subseteq X$，若对每个 $x\\in T$，秩阵列 $\\sigma\\in\\mathcal R_{m,n}$ 所产生的矩阵 $(x_{\\sigma_{i,j}})_{i,j}$ 都不超模，就将该秩阵列计入 $a(T)$。约定 $k>a$ 时 $\\binom{a}{k}=0$。\n\n$$\nC_k=\\sum_{T\\subseteq X}(-1)^{|T|}\\binom{a(T)}{k},\n\\qquad\np(m,n)=\n\\begin{cases}\n\\infty, & C_N=0,\\\\\n\\left|\\{k\\in\\{0,\\ldots,N-1\\}:C_k=0\\}\\right|, & C_N\\ne 0.\n\\end{cases}\n$$\n\nLean 目标要求证明，对任意非负整数 $k$，上述公式所给出的值至多为 $k$，当且仅当存在一个至多含 $k$ 个秩阵列的排列族，覆盖该尺寸的所有实矩阵。",
+          "title": "超模矩阵的最小秩排列覆盖数",
+          "value": "覆盖数衡量覆盖给定尺寸的全部实输入所需的最少固定秩布局数。覆盖数的有限性判定该尺寸的所有实矩阵是否都可重排成超模矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shmuel Onn"
+        ],
+        "locator": "Section One, printed page three, the first item of Question One dot Four and the preceding paragraph defining the minimum cover size.",
+        "path": "README.md",
+        "prior_credit": "Shmuel Onn poses this question. His Theorems One dot Two and One dot Three establish exactly when the minimum cover has size one and give cover size two for three rows and four columns. The finite arithmetic formula is the formulation used for this submission.",
+        "revision": "bad0afa169bda54fac291fbd9fef71fbdc75b903",
+        "sha256": "d637a84e3dfacfc0d816880417bc2f9d2fa616e81ba71588579575a11e1c3525"
+      },
+      "state": "preparing",
+      "target_digest": "f17c4946804f3ad7b7ebf83879668d8479c0712829cded7377e542935232841b"
+    }
+  }
 }
