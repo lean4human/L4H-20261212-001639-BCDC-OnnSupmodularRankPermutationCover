@@ -24,6 +24,30 @@
           "value": "覆盖数衡量覆盖给定尺寸的全部实输入所需的最少固定秩布局数。覆盖数的有限性判定该尺寸的所有实矩阵是否都可重排成超模矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal dimensions, a single row, repeated or zero entries, the zero threshold, the empty sample subset and an infinite answer are all accounted for by the definitions.",
+        "correspondence": {
+          "conclusion": "Every natural threshold bounds the proposed extended value exactly when a fixed family of at most that size covers every sorted real input.",
+          "correspondence": "Sorting and reconstructing matrices preserves the input range. Removing repeated rank arrays from a fixed family preserves coverage. The threshold comparison determines the exact value and its finiteness.",
+          "definitions": "A rank array places each rank once. A real input supplies its sorted entries, and supmodularity compares the two opposite pairs in every ordered rectangle.",
+          "hypotheses": "The first dimension is positive and at most the second. Real inputs may have arbitrary signs and tied entries. Each allowed family is fixed before the real input.",
+          "reviewer": "site-review-5xRG0e-9tq15Ak4wavQykatp9dUtdcdb2C0n7Sew3rw",
+          "scope": "The target covers the first item of Question One dot Four. The integer bound and inclusion-exclusion identity are the submission’s candidate answer. The other two numbered items and the referee’s question have separate scopes.",
+          "source_statement": "Printed page three of Onn’s paper defines the minimum cover size and asks for its exact extended value for every positive size in the stated orientation."
+        },
+        "dependencies": "The Lean target imports Mathlib. Soundness of the proposed answer requires equivalence of coverage on the finite grid and on all sorted real inputs, the inclusion-exclusion identity, and extracting the minimum from the exact-size counts.",
+        "domains": "Positive natural dimensions, arbitrary real matrix entries, bijective finite rank arrays, nonnegative finite thresholds, and an extended-natural answer. The proposed expression uses a monotone bounded integer grid and signed integer counts.",
+        "evidence": {
+          "audit_sha256": "6e4f49b0a4a7f954ec41be567ca2f34a2f2d09df7461389522c22c8579dddb59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bdda3c5efc048e16f9e68f392a78a76b5a29f54278431014ccd278499a4606eb"
+        },
+        "nonvacuity": "The zero tuple is an input at each allowed size, making coverage by the empty family impossible. The paper exhibits cases with minimum one and a case with minimum two.",
+        "preparer": "site-publication-bad0afa169bda54fac291fbd9fef71fbdc75b903",
+        "reviewer": "site-review-5xRG0e-9tq15Ak4wavQykatp9dUtdcdb2C0n7Sew3rw",
+        "source_sha256": "d637a84e3dfacfc0d816880417bc2f9d2fa616e81ba71588579575a11e1c3525",
+        "target_digest": "f17c4946804f3ad7b7ebf83879668d8479c0712829cded7377e542935232841b"
+      },
       "source": {
         "authors": [
           "Shmuel Onn"
@@ -34,7 +58,7 @@
         "revision": "bad0afa169bda54fac291fbd9fef71fbdc75b903",
         "sha256": "d637a84e3dfacfc0d816880417bc2f9d2fa616e81ba71588579575a11e1c3525"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f17c4946804f3ad7b7ebf83879668d8479c0712829cded7377e542935232841b"
     }
   }
